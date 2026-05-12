@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>아빠 약 기록장</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>💊 약 기록장</h1>
+    <p>MedLog</p>
+</header>
+
+<div class="date-bar" id="today-date"></div>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('record')">💊 약 먹기</button>
+        <button class="tab-btn" onclick="showTab('symptom')">🩺 증상 기록</button>
+        <button class="tab-btn" onclick="showTab('medicine')">⚙️ 약 관리</button>
+        <button class="tab-btn" onclick="showTab('report')">📈 분석/통계</button>
+    </div>
+
+    <div id="tab-record">
+        <div class="card">
+            <div class="card-title">💊 약 복용 입력</div>
+            <div class="form-group">
+                <select class="form-control" id="medicine-select"></select>
+            </div>
+            <div class="form-group">
+                <div class="btn-group">
+                    <button class="select-btn rec-time-btn" onclick="selectBtn('timeOfDay', 'MORNING', this)">🌅 아침</button>
+                    <button class="select-btn rec-time-btn" onclick="selectBtn('timeOfDay', 'LUNCH', this)">☀️ 점심</button>
+                    <button class="select-btn rec-time-btn" onclick="selectBtn('timeOfDay', 'DINNER', this)">🌙 저녁</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">복용 시간</label>
+                <input type="time" class="form-control" id="taken-time">
+            </div>
+            <button class="btn-submit" id="btn-record-submit" onclick="submitRecord()">✅ 약 먹기 저장</button>
+
+            <div class="list-container">
+                <div class="list-header">📋 오늘 복용 내역</div>
+                <div id="record-list-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-symptom" class="section-hidden">
+        <div class="card">
+            <div class="card-title">🩺 증상 체크</div>
+            <div class="form-group">
+                <label class="form-label">시간대 선택</label>
+                <div class="btn-group">
+                    <button class="select-btn sym-time-btn" onclick="selectBtn('symTimeOfDay', 'MORNING', this)">🌅 아침</button>
+                    <button class="select-btn sym-time-btn" onclick="selectBtn('symTimeOfDay', 'LUNCH', this)">☀️ 점심</button>
+                    <button class="select-btn sym-time-btn" onclick="selectBtn('symTimeOfDay', 'DINNER', this)">🌙 저녁</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">복용 전/후</label>
+                <div class="btn-group">
+                    <button class="select-btn timing-btn" onclick="selectBtn('timing', 'BEFORE', this)">⏳ 복용 전</button>
+                    <button class="select-btn timing-btn" onclick="selectBtn('timing', 'AFTER', this)">💊 복용 후</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">기록 시간</label>
+                <input type="time" class="form-control" id="symptom-time">
+            </div>
+            <div class="form-group">
+                <label class="form-label">손 떨림 (상일수록 심함)</label>
+                <div class="btn-group">
+                    <button class="select-btn tremor-btn" onclick="selectBtn('tremorLevel', 'HIGH', this)">상</button>
+                    <button class="select-btn tremor-btn" onclick="selectBtn('tremorLevel', 'MEDIUM', this)">중</button>
+                    <button class="select-btn tremor-btn" onclick="selectBtn('tremorLevel', 'LOW', this)">하</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">걷기 (어려울수록 안좋음)</label>
+                <div class="btn-group">
+                    <button class="select-btn walk-btn" onclick="selectBtn('walkingStatus', 'HARD', this)">어려움</button>
+                    <button class="select-btn walk-btn" onclick="selectBtn('walkingStatus', 'NORMAL', this)">보통</button>
+                    <button class="select-btn walk-btn" onclick="selectBtn('walkingStatus', 'EASY', this)">쉬움</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control" id="symptom-memo" placeholder="상세 메모 (선택사항)">
+            </div>
+            <button class="btn-submit" id="btn-symptom-submit" onclick="submitSymptom()">✅ 증상 기록 저장</button>
+
+            <div class="list-container">
+                <div class="list-header">📋 오늘 증상 로그</div>
+                <div id="symptom-list-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-report" class="section-hidden">
+        <div id="report-content">
+        </div>
+    </div>
+
+    <div id="tab-medicine" class="section-hidden">
+        <div class="card">
+            <div class="card-title">⚙️ 내 약 상자 관리</div>
+            <div class="form-group"><input type="text" class="form-control" id="med-name" placeholder="약 이름"></div>
+            <div class="form-group"><input type="text" class="form-control" id="med-dosage" placeholder="용량 (예: 1정)"></div>
+            <button class="btn-submit" id="btn-med-submit" onclick="submitMedicine()">✅ 약 등록하기</button>
+            <div id="medicine-list-content" class="list-container"></div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
